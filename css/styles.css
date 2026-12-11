@@ -1,0 +1,74 @@
+:root {
+  --rd-blue: #002D62;
+  --rd-red: #CE1126;
+  --rd-white: #FFFFFF;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Efecto Liquid Glass en Menú */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 35px -10px rgba(0, 45, 98, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.liquid-pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(0, 45, 98, 0.12), rgba(206, 17, 38, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(0, 45, 98, 0.12);
+  transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+/* Animación flotante para tenis destacados */
+@keyframes floatShoe {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+.floating-shoe {
+  animation: floatShoe 4s ease-in-out infinite;
+}
+
+/* Botones dinámicos y onda ripple */
+.btn-dynamic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.btn-dynamic:active {
+  transform: scale(0.96);
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.tilt-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}

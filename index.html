@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kicks & Style RD 🇩🇴 | Boutique Urbana Santo Domingo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden antialiased selection:bg-[#CE1126] selection:text-white">
+
+  <!-- BARRA SUPERIOR RD -->
+  <div class="bg-[#002D62] text-white text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#CE1126] animate-ping"></span>
+        <span id="rd-announcement">🇩🇴 KLK! Envíos express en Santo Domingo y por Metro Pac / Caribe Tours a todo el país</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-white/80 text-xs">
+        <span>📍 Entregas: Ágora • Megacentro • Metro SD</span>
+        <span>💳 Popular • Banreservas • BHD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÚ FLOTANTE LIQUID GLASS -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6">
+    <nav id="liquid-nav" class="liquid-glass max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3 relative">
+      <!-- Logo RD -->
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#002D62] via-[#1e3a8a] to-[#CE1126] text-white flex items-center justify-center font-extrabold text-lg shadow-lg group-hover:scale-105 transition-transform">
+          KS
+        </div>
+        <div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
+            Kicks & Style <span class="text-[#CE1126]">RD</span>
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-[#002D62]">🇩🇴 Flow Santo Domingo</span>
+        </div>
+      </a>
+
+      <!-- Enlaces con píldora líquida -->
+      <div id="nav-links-container" class="hidden lg:flex items-center gap-1 relative bg-white/50 p-1.5 rounded-xl border border-white/60">
+        <div id="liquid-pill" class="liquid-pill"></div>
+        <a href="#inicio" data-nav class="nav-item active relative z-10 px-4 py-2 text-sm font-bold text-slate-900 transition-colors">Inicio</a>
+        <a href="#tendencia" data-nav class="nav-item relative z-10 px-4 py-2 text-sm font-bold text-slate-700 hover:text-slate-900 transition-colors">🔥 Tendencia</a>
+        <a href="#marcas" data-nav class="nav-item relative z-10 px-4 py-2 text-sm font-bold text-slate-700 hover:text-slate-900 transition-colors">Marcas (80)</a>
+        <a href="#catalogo" data-nav class="nav-item relative z-10 px-4 py-2 text-sm font-bold text-slate-700 hover:text-slate-900 transition-colors">Catálogo</a>
+      </div>
+
+      <!-- Buscador + Admin + Carrito -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative hidden sm:block">
+          <input id="global-search" type="search" placeholder="Buscar Vomero 5, Jordan, poloche..."
+            class="w-44 md:w-60 pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl bg-white/80 border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-[#002D62] transition-all" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+        </div>
+
+        <!-- Botón Admin -->
+        <button id="admin-btn" onclick="BoutiqueApp.handleAdminButtonClick()" data-magnetic
+          class="btn-dynamic min-h-[40px] px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-[#002D62] text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+          <span id="admin-lock-icon">🔒</span>
+          <span id="admin-btn-label" class="hidden sm:inline">Admin</span>
+        </button>
+
+        <!-- Botón Carrito -->
+        <button onclick="BoutiqueApp.toggleCart(true)" data-magnetic
+          class="btn-dynamic min-h-[40px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#002D62] to-[#CE1126] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all">
+          <span>🛒</span>
+          <span class="hidden md:inline">Bulto</span>
+          <span id="cart-badge" class="bg-white text-[#CE1126] font-extrabold text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO PRINCIPAL RD -->
+  <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#002D62] via-slate-900 to-[#CE1126] text-white p-6 sm:p-12 shadow-2xl">
+      <div class="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="grid lg:grid-cols-2 gap-8 items-center relative z-10">
+        <div class="space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold tracking-wide uppercase border border-white/20">
+            🇩🇴 Boutique Urbana #1 en RD • Stock Real
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            KLK, prende la <span class="text-amber-300">pampara</span> con el verdadero flow de RD.
+          </h1>
+          <p class="text-white/85 text-sm sm:text-base max-w-xl leading-relaxed">
+            Tenis originales y calidad top en <strong>Nike, Jordan, New Balance y Adidas</strong>, más poloches pesados, pantalones cargo, medias y ropa interior. Pide fácil y recíbelo hoy mismo en Santo Domingo o por envío al interior.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#tendencia" data-magnetic class="btn-dynamic px-6 py-3.5 rounded-2xl bg-white text-[#002D62] font-extrabold text-sm shadow-lg hover:bg-amber-300 hover:text-slate-900 transition-all">
+              🔥 Ver Tenis Tendencia
+            </a>
+            <a href="#marcas" data-magnetic class="btn-dynamic px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-sm transition-all">
+              Explorar 80 Modelos por Marca
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 text-xs sm:text-sm">
+            <div>
+              <p class="font-extrabold text-lg sm:text-xl text-amber-300">80+</p>
+              <p class="text-white/75">Tenis por marca</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-lg sm:text-xl text-amber-300">RD$5,000</p>
+              <p class="text-white/75">Envío gratis SD</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-lg sm:text-xl text-amber-300">24/7</p>
+              <p class="text-white/75">Pedido WhatsApp</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center">
+          <div class="tilt-card bg-white/10 backdrop-blur-xl border border-white/25 rounded-3xl p-5 max-w-md w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#CE1126] text-white text-xs font-extrabold">🔥 MÁS BUSCADO EN SD</span>
+              <span class="text-xs font-bold text-amber-300">Tallas 7 - 12 US</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+              alt="Tenis Destacado RD" class="w-full h-56 sm:h-64 object-cover rounded-2xl mb-4 shadow-lg floating-shoe" />
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-white/70 font-bold">Nike • Running Retro</p>
+                <h3 class="font-extrabold text-lg">Nike Zoom Vomero 5</h3>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-white/70">Desde</p>
+                <p class="font-extrabold text-xl text-amber-300">RD$ 8,900</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRUSEL TENIS TENDENCIA -->
+  <section id="tendencia" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#CE1126]">Lo que está sonando en la calle</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">🔥 Tenis Tendencia en RD</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="BoutiqueApp.prevSlide()" class="btn-dynamic w-11 h-11 rounded-xl bg-white border border-slate-200 hover:bg-[#002D62] hover:text-white font-bold shadow-sm transition-all">←</button>
+        <button onclick="BoutiqueApp.nextSlide()" class="btn-dynamic w-11 h-11 rounded-xl bg-white border border-slate-200 hover:bg-[#002D62] hover:text-white font-bold shadow-sm transition-all">→</button>
+      </div>
+    </div>
+
+    <div id="trending-slider" class="relative overflow-hidden rounded-3xl bg-white border border-slate-200/80 shadow-xl">
+      <div id="trending-track" class="flex transition-transform duration-500 ease-out"></div>
+      <div id="trending-dots" class="flex justify-center gap-2 py-4 bg-slate-50 border-t border-slate-100"></div>
+    </div>
+  </section>
+
+  <!-- EXPLORADOR POR MARCAS (20 POR MARCA) -->
+  <section id="marcas" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-[#002D62]">Inventario Completo por Casa</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">👟 Tenis por Marca (20 Modelos c/u)</h2>
+      <p class="text-slate-600 text-sm mt-1">Selecciona una marca para ver sus 20 pares disponibles incluyendo Nike Vomero 5, Nike Mind, Jordan Retro, New Balance 550/9060 y Adidas Campus/Samba.</p>
+    </div>
+
+    <div id="brands-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+        <div>
+          <h3 id="selected-brand-title" class="text-xl font-extrabold text-slate-900">Todos los Tenis de Marca</h3>
+          <p id="selected-brand-subtitle" class="text-xs text-slate-500">Mostrando modelos disponibles listos para entrega</p>
+        </div>
+        <span id="brand-count-pill" class="px-3.5 py-1.5 rounded-full bg-[#002D62]/10 text-[#002D62] text-xs font-extrabold">20 pares</span>
+      </div>
+      <div id="brand-shoes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO GENERAL (ROPA + TENIS) -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#CE1126]">Completa tu pinta</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">👕 Catálogo Boutique RD</h2>
+      </div>
+      <select id="sort-select" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#002D62]">
+        <option value="featured">Ordenar: Destacados</option>
+        <option value="price-asc">Precio: Menor a Mayor</option>
+        <option value="price-desc">Precio: Mayor a Menor</option>
+      </select>
+    </div>
+
+    <!-- Filtros de categoría -->
+    <div id="category-filters" class="flex flex-wrap gap-2 mb-6">
+      <button data-cat="todos" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#002D62] text-white shadow">Todos</button>
+      <button data-cat="tenis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#002D62]">👟 Tenis</button>
+      <button data-cat="poloches" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#002D62]">👕 Poloches</button>
+      <button data-cat="pantalones" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#002D62]">👖 Pantalones</button>
+      <button data-cat="medias" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#002D62]">🧦 Medias</button>
+      <button data-cat="interiores" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#002D62]">🩲 Ropa Interior</button>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- FOOTER RD -->
+  <footer class="bg-slate-950 text-white mt-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <h3 class="font-extrabold text-lg mb-2">Kicks & Style <span class="text-[#CE1126]">RD</span> 🇩🇴</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">Tu boutique urbana en Santo Domingo. Tenis en tendencia, poloches pesados, cargos, medias y ropa interior con entrega rápida en todo el país.</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-2 text-amber-300">Puntos de Entrega SD</h4>
+        <ul class="space-y-1.5 text-slate-400 text-xs">
+          <li>• Ágora Mall & BlueMall</li>
+          <li>• Megacentro (Zona Oriental)</li>
+          <li>• Sambil & Estaciones del Metro</li>
+          <li>• Interior: Metro Pac / Caribe Tours</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-2 text-amber-300">Métodos de Pago</h4>
+        <ul class="space-y-1.5 text-slate-400 text-xs">
+          <li>• Transferencia Banco Popular</li>
+          <li>• Transferencia Banreservas & BHD</li>
+          <li>• Efectivo contra entrega (Santo Domingo)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-2 text-amber-300">Gestión de Tienda</h4>
+        <p class="text-slate-400 text-xs mb-3">Acceso exclusivo para administradores autorizados.</p>
+        <button onclick="BoutiqueApp.handleAdminButtonClick()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-[#CE1126] text-xs font-bold transition-colors">
+          🔐 Portal Administración
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO LATERAL (BULTO) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="BoutiqueApp.toggleCart(false)" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 bg-[#002D62] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">🛒 Tu Bulto Kicks RD</h3>
+          <p class="text-xs text-white/75">Envío gratis en Santo Domingo desde RD$5,000</p>
+        </div>
+        <button onclick="BoutiqueApp.toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Zona de Entrega en RD:</label>
+          <select id="delivery-zone" onchange="BoutiqueApp.renderCart()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold">
+            <option value="sd">Delivery Santo Domingo (RD$ 250 / Gratis +RD$5,000)</option>
+            <option value="interior">Envío Interior - Metro Pac / Caribe Tours (RD$ 350)</option>
+            <option value="pickup">Punto de Entrega: Ágora / Megacentro / Metro (RD$ 0)</option>
+          </select>
+        </div>
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600"><span>Subtotal:</span><span id="cart-subtotal" class="font-bold">RD$ 0</span></div>
+          <div class="flex justify-between text-slate-600"><span>Envío:</span><span id="cart-shipping" class="font-bold">RD$ 0</span></div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1 border-t border-slate-200">
+            <span>Total a Pagar:</span><span id="cart-total" class="text-[#CE1126]">RD$ 0</span>
+          </div>
+        </div>
+        <button onclick="BoutiqueApp.checkoutWhatsApp()" data-magnetic
+          class="btn-dynamic w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2">
+          <span>📲 Pedir por WhatsApp ahora</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-lg text-slate-900">🔐 Acceso Administrador</h3>
+        <button onclick="BoutiqueApp.closeLoginModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Ingresa tu PIN de seguridad para subir productos o gestionar el inventario de la boutique.</p>
+      <input id="admin-pin-input" type="password" maxlength="8" placeholder="••••"
+        class="w-full text-center tracking-[0.5em] text-xl font-extrabold py-3 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#002D62] mb-2" />
+      <p id="login-error-msg" class="text-xs text-[#CE1126] font-bold min-h-[18px] mb-3"></p>
+      <button onclick="BoutiqueApp.submitAdminLogin()" class="btn-dynamic w-full py-3 rounded-2xl bg-[#002D62] hover:bg-[#CE1126] text-white font-extrabold text-sm transition-colors">
+        Desbloquear Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL ADMINISTRACIÓN -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 bg-gradient-to-r from-[#002D62] to-[#CE1126] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">⚙️ Panel de Administración RD</h3>
+          <p class="text-xs text-white/80">Sube mercancía nueva o controla el inventario</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="BoutiqueApp.logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold">🔒 Bloquear</button>
+          <button onclick="BoutiqueApp.closeAdminModal()" class="w-8 h-8 rounded-xl bg-white/20 font-bold">✕</button>
+        </div>
+      </div>
+
+      <div class="flex border-b border-slate-200 bg-slate-50 px-5 pt-3 gap-2">
+        <button id="tab-add-btn" onclick="BoutiqueApp.switchAdminTab('add')" class="px-4 py-2 rounded-t-xl bg-white text-[#002D62] font-extrabold text-xs border-t border-x border-slate-200">+ Subir Producto</button>
+        <button id="tab-inv-btn" onclick="BoutiqueApp.switchAdminTab('inv')" class="px-4 py-2 rounded-t-xl text-slate-600 font-bold text-xs">📦 Inventario (<span id="admin-inv-count">0</span>)</button>
+      </div>
+
+      <!-- Tab Subir Producto -->
+      <form id="new-product-form" onsubmit="BoutiqueApp.handleNewProductSubmit(event)" class="p-5 overflow-y-auto space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Nombre del Artículo *</label>
+            <input id="prod-name" required type="text" placeholder="Ej: Nike Zoom Vomero 5 Chrome" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Precio (RD$) *</label>
+            <input id="prod-price" required type="number" min="100" placeholder="8900" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Categoría *</label>
+            <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <option value="tenis">Tenis</option>
+              <option value="poloches">Poloches</option>
+              <option value="pantalones">Pantalones</option>
+              <option value="medias">Medias</option>
+              <option value="interiores">Ropa Interior</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Marca</label>
+            <select id="prod-brand" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <option value="Nike">Nike</option>
+              <option value="Jordan">Jordan</option>
+              <option value="New Balance">New Balance</option>
+              <option value="Adidas">Adidas</option>
+              <option value="Kicks RD">Kicks RD (Ropa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Tallas Disponibles (separadas por coma)</label>
+          <input id="prod-sizes" type="text" value="8 US, 8.5 US, 9 US, 9.5 US, 10 US, 11 US" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 items-center">
+          <div>
+            <label class="block text-xs font-bold mb-1">Subir Foto (JPG/PNG/WebP máx 3MB)</label>
+            <input id="prod-file" type="file" accept="image/jpeg,image/png,image/webp" onchange="BoutiqueApp.previewUploadedImage(event)" class="text-xs" />
+            <input id="prod-image-url" type="url" placeholder="O pega enlace HTTPS de imagen..." class="mt-2 w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div class="flex items-center justify-center bg-slate-100 rounded-2xl h-28 overflow-hidden border border-dashed border-slate-300">
+            <img id="prod-preview" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Vista previa" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input id="prod-trending" type="checkbox" class="rounded text-[#CE1126]" />
+          🔥 Destacar automáticamente en el carrusel de Tenis Tendencia
+        </label>
+
+        <button type="submit" class="btn-dynamic w-full py-3.5 rounded-2xl bg-[#002D62] hover:bg-[#CE1126] text-white font-extrabold text-sm shadow-lg transition-colors">
+          ✅ Publicar en la Tienda
+        </button>
+      </form>
+
+      <!-- Tab Inventario -->
+      <div id="admin-inventory-tab" class="hidden p-5 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-3 rounded-2xl">
+          <button onclick="BoutiqueApp.promptChangePin()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">🔑 Cambiar PIN</button>
+          <button onclick="BoutiqueApp.resetDefaultCatalog()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">↺ Restaurar 80+ Artículos</button>
+        </div>
+        <div id="admin-inventory-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- SCRIPTS MODULARES DEL PROYECTO -->
+  <script src="js/config.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/repository.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
